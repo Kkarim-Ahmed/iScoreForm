@@ -1,8 +1,25 @@
 import axios from 'axios';
 
+const AUTH_TOKEN_KEY = 'iscore_auth_token';
+
 const axiosClient = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3000/api',
   timeout: 10000,
+});
+
+// Attaches the admin login token, when there is one. The public respond/enter
+// pages never log in, so they simply never have a token to attach — every
+// request they make is to a route that doesn't require one.
+axiosClient.interceptors.request.use((config) => {
+  let token = null;
+  try {
+    token = localStorage.getItem(AUTH_TOKEN_KEY);
+  } catch {
+    // No storage access — request goes out unauthenticated, same as if
+    // no one had logged in.
+  }
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
 });
 
 // Response interceptor to unwrap { success, data, message } wrapper
@@ -44,6 +61,21 @@ axiosClient.interceptors.response.use(
     // break as soon as the API answers in another language.
     const normalized = new Error(errorMessage);
     normalized.status = error.response?.status;
+
+    // A 401 on any OTHER route means the stored token is missing or expired —
+    // send the admin back to log in. Excluded here: the login request's own
+    // 401 for a wrong password, which the login page shows inline instead.
+    if (normalized.status === 401 && !error.config?.url?.endsWith('/auth/login')) {
+      try {
+        localStorage.removeItem(AUTH_TOKEN_KEY);
+      } catch {
+        // Nothing to clean up if storage was never reachable.
+      }
+      if (typeof window !== 'undefined' && window.location.pathname !== '/login') {
+        window.location.href = '/login';
+      }
+    }
+
     return Promise.reject(normalized);
   }
 );

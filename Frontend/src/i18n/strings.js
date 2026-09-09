@@ -2,6 +2,7 @@ export const strings = {
   en: {
     common: {
       brand: 'iScore',
+      logout: 'Log out',
       required: 'Required',
       optional: 'Optional',
       save: 'Save',
@@ -135,6 +136,15 @@ export const strings = {
         questionnaire: 'Answer a questionnaire before joining',
       },
     },
+
+    login: {
+      title: 'Log in',
+      passwordLabel: 'Password',
+      passwordPlaceholder: 'Enter the admin password',
+      submit: 'Log in',
+      submitting: 'Logging in...',
+    },
+
     draw: {
       title: 'Draw the winner',
       progressMeta: '{done} of {total} winners drawn',
@@ -407,6 +417,7 @@ export const strings = {
   ar: {
     common: {
       brand: 'iScore',
+      logout: 'تسجيل الخروج',
       required: 'مطلوب',
       optional: 'اختياري',
       save: 'حفظ',
@@ -539,6 +550,15 @@ export const strings = {
         questionnaire: 'الإجابة على استبيان قبل الاشتراك',
       },
     },
+
+    login: {
+      title: 'تسجيل الدخول',
+      passwordLabel: 'كلمة المرور',
+      passwordPlaceholder: 'أدخل كلمة مرور المسؤول',
+      submit: 'تسجيل الدخول',
+      submitting: 'جارٍ تسجيل الدخول...',
+    },
+
     draw: {
       title: 'سحب الفائز',
       progressMeta: 'تم سحب {done} من {total} فائز',
