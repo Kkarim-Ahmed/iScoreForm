@@ -22,6 +22,11 @@ export default class ApiError extends Error {
     return new ApiError(400, message, errors);
   }
 
+  /** @returns {ApiError} 401 Unauthorized */
+  static unauthorized(message = 'Please log in to continue.') {
+    return new ApiError(401, message);
+  }
+
   /** @returns {ApiError} 404 Not Found */
   static notFound(message = 'Resource not found') {
     return new ApiError(404, message);

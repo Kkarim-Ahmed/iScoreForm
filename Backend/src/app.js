@@ -13,6 +13,7 @@ import rateLimit from 'express-rate-limit';
 import errorHandler from './middlewares/errorHandler.js';
 
 // Module routes
+import authRoutes from './modules/auth/auth.routes.js';
 import questionnaireRoutes from './modules/questionnaire/questionnaire.routes.js';
 import questionnaireResponseRoutes from './modules/questionnaire-response/questionnaire-response.routes.js';
 import prizeDrawRoutes from './modules/prize-draw/prize-draw.routes.js';
@@ -96,6 +97,17 @@ const limitWrites = (req, res, next) => {
 app.use('/api/questionnaires', limitWrites);
 app.use('/api/prize-draws', limitWrites);
 
+// A shared password is only as safe as how hard it is to guess by brute
+// force — far stricter than the general write limiter above.
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, message: 'Too many login attempts, please try again later', errors: [] },
+});
+app.use('/api/auth/login', loginLimiter);
+
 // ── Health check ──────────────────────────────────────────────────────────────
 app.get('/', (_req, res) => {
   res.json({ success: true, message: 'iScoreForm API is running' });
@@ -111,6 +123,7 @@ app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
 
 
 // ── Module routes ─────────────────────────────────────────────────────────────
+app.use('/api/auth', authRoutes);
 app.use('/api/questionnaires', questionnaireRoutes);
 app.use('/api/questionnaires/:id/responses', questionnaireResponseRoutes);
 app.use('/api/prize-draws', prizeDrawRoutes);
