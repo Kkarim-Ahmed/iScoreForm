@@ -66,16 +66,17 @@ export default function ResponsesListPage() {
   };
 
   if (isLoading && !responsesData) {
-    return <PageShell title="Loading Responses..."><p>Loading...</p></PageShell>;
+    return <PageShell title="Loading Responses..." showLogout><p>Loading...</p></PageShell>;
   }
 
   if (error) {
-    return <PageShell title="Error"><div className="form-alert">{error}</div></PageShell>;
+    return <PageShell title="Error" showLogout><div className="form-alert">{error}</div></PageShell>;
   }
 
   return (
     <PageShell 
       title={`Responses: ${form?.title || 'Loading...'}`} 
+      showLogout
     >
       <div style={{ marginBottom: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
         <Button variant="ghost" onClick={() => navigate('/')}>

@@ -63,7 +63,7 @@ export default function FormOverviewPage() {
 
   if (notFound) return <InvalidLinkPage />;
   if (!form) {
-    return <PageShell title={t('formsList.loading')}><p>{t('formsList.loading')}</p></PageShell>;
+    return <PageShell title={t('formsList.loading')} showLogout><p>{t('formsList.loading')}</p></PageShell>;
   }
 
   const kind = isDraw
@@ -93,7 +93,7 @@ export default function FormOverviewPage() {
   };
 
   return (
-    <PageShell title={form.title} subtitle={form.description || undefined} showToggle>
+    <PageShell title={form.title} subtitle={form.description || undefined} showToggle showLogout>
       <div style={{ marginBottom: '1.5rem' }}>
         <Button variant="ghost" onClick={() => navigate('/')}>{t('overview.back')}</Button>
       </div>

@@ -62,7 +62,7 @@ export default function FormsListPage() {
   );
 
   return (
-    <PageShell title={t('formsList.title')} showToggle>
+    <PageShell title={t('formsList.title')} showToggle showLogout>
       {error && (
         <div className="form-alert" role="alert" style={{ marginBottom: '1.5rem' }}>
           {error}

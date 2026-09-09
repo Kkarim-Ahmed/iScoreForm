@@ -23,12 +23,12 @@ export default function DashboardPage() {
   }, [id, fetchDashboard, clearDashboard]);
 
   if (isLoading && !dashboardData) {
-    return <PageShell title={t('dashboard.title')}><p>{t('formsList.loading')}</p></PageShell>;
+    return <PageShell title={t('dashboard.title')} showLogout><p>{t('formsList.loading')}</p></PageShell>;
   }
 
   if (error) {
     return (
-      <PageShell title={t('dashboard.error')}>
+      <PageShell title={t('dashboard.error')} showLogout>
         <div className="form-alert">{error}</div>
         <Button variant="ghost" onClick={() => navigate('/')}>{t('dashboard.back')}</Button>
       </PageShell>
@@ -40,7 +40,7 @@ export default function DashboardPage() {
   const generatedDate = new Date(dashboardData.generatedAt).toLocaleString();
 
   return (
-    <PageShell title={dashboardData.title} subtitle={t('dashboard.title')} showToggle>
+    <PageShell title={dashboardData.title} subtitle={t('dashboard.title')} showToggle showLogout>
       {/* Screen-hidden, print-only: static block flow instead of a fixed
           running header, which Chrome handles inconsistently. */}
       <div className="dash-print-header">

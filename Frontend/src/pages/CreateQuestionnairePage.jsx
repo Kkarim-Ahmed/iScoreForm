@@ -392,7 +392,7 @@ export default function CreateQuestionnairePage() {
 
   if (loadFailed) {
     return (
-      <PageShell title={t('questionnaire.editTitle')} showToggle>
+      <PageShell title={t('questionnaire.editTitle')} showToggle showLogout>
         <div className="form-alert" role="alert">{storeError || t('overview.loadFailed')}</div>
         <div style={{ marginTop: '1rem' }}>
           <Button onClick={() => navigate('/')}>{t('overview.back')}</Button>
@@ -403,7 +403,7 @@ export default function CreateQuestionnairePage() {
 
   if (saved) {
     return (
-      <PageShell title={isEditing ? t('questionnaire.editTitle') : t('questionnaire.pageTitle')} showToggle>
+      <PageShell title={isEditing ? t('questionnaire.editTitle') : t('questionnaire.pageTitle')} showToggle showLogout>
         <div className="success">
           <div className="success__badge" aria-hidden="true">✓</div>
           <h2 className="success__title">
@@ -466,6 +466,7 @@ export default function CreateQuestionnairePage() {
       title={isEditing ? t('questionnaire.editTitle') : t('questionnaire.pageTitle')}
       subtitle={isEditing ? t('questionnaire.editSubtitle') : t('questionnaire.pageSubtitle')}
       showToggle
+      showLogout
     >
       {isEditing && (
         <div style={{ marginBottom: '1.5rem' }}>

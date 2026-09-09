@@ -38,7 +38,7 @@ export default function PrizeDrawDashboardPage() {
 
   if (isLoading && !draw) {
     return (
-      <PageShell title={t('draw.pageTitle')} showToggle>
+      <PageShell title={t('draw.pageTitle')} showToggle showLogout>
         <div className="dashboard__bar">
           <Button variant="ghost" onClick={() => navigate('/')}>
             {t('prizeDashboard.back')}
@@ -51,7 +51,7 @@ export default function PrizeDrawDashboardPage() {
 
   if (error) {
     return (
-      <PageShell title={t('prizeDashboard.error')}>
+      <PageShell title={t('prizeDashboard.error')} showLogout>
         <div className="form-alert">{error}</div>
         <Button variant="ghost" onClick={() => navigate('/')}>
           {t('prizeDashboard.back')}
@@ -67,6 +67,7 @@ export default function PrizeDrawDashboardPage() {
       title={draw?.title ? t('draw.pageTitleFor', { title: draw.title }) : t('draw.pageTitle')}
       subtitle={draw?.prizeDetails || undefined}
       showToggle
+      showLogout
     >
       <div className="dashboard__bar">
         <Button variant="ghost" onClick={() => navigate('/')}>

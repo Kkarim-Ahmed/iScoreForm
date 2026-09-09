@@ -1,11 +1,24 @@
 import logo from '../../assets/iscore-logo.png';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { useAuthStore } from '../../store/auth.store';
 import LanguageSwitcher from './LanguageSwitcher';
 import PageToggle from './PageToggle';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
-export default function PageShell({ title, subtitle, showToggle, children }) {
+/**
+ * `showLogout` defaults false, not true: PageShell is also used by the public
+ * respond/enter pages (a separate bundle with no /login route at all), and
+ * those must never show a logout control that doesn't apply to them.
+ */
+export default function PageShell({ title, subtitle, showToggle, showLogout = false, children }) {
   const { t } = useLanguage();
+  const navigate = useNavigate();
+  const logout = useAuthStore((state) => state.logout);
+
+  const handleLogout = () => {
+    logout();
+    navigate('/login', { replace: true });
+  };
 
   return (
     <div className="shell">
@@ -15,7 +28,14 @@ export default function PageShell({ title, subtitle, showToggle, children }) {
           <Link to="/" style={{ display: 'block', outline: 'none' }}>
             <img className="brand__logo" src={logo} alt={t('common.brand')} />
           </Link>
-          <LanguageSwitcher />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            {showLogout && (
+              <button type="button" className="shell__logout" onClick={handleLogout}>
+                {t('common.logout')}
+              </button>
+            )}
+            <LanguageSwitcher />
+          </div>
         </div>
       </header>
       <div className="shell__hero">
