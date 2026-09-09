@@ -17,3 +17,6 @@ services:
       # or Atlas service can't reference each other's URLs at blueprint time.
       - key: CORS_ORIGIN
         sync: false
+      # The one shared password that gates the admin app.
+      - key: APP_PASSWORD
+        sync: false

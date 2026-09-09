@@ -25,6 +25,9 @@ services:
       MONGODB_URI: mongodb://mongodb:27017/iscoreform
       CORS_ORIGIN: http://localhost:5173
       NODE_ENV: development
+      # Dev-only default so a fresh local checkout works without extra setup —
+      # never rely on this value anywhere real.
+      APP_PASSWORD: ${APP_PASSWORD:-dev-password}
     volumes:
       # Uploaded banners and response PDFs must outlive the container: without
       # this, every rebuild wipes them while their database records survive,

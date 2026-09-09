@@ -25,3 +25,5 @@ claude
 *.njsproj
 *.sln
 *.sw?
+.vercel
+.env*
