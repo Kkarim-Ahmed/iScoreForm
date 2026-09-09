@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: iscoreform-backend
+    runtime: docker
+    dockerfilePath: ./Backend/Dockerfile
+    dockerContext: ./Backend
+    plan: free
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: NODE_ENV
+        value: production
+      # Set from a MongoDB Atlas connection string after the blueprint applies.
+      - key: MONGODB_URI
+        sync: false
+      # Set to the deployed frontend's URL once that's known — a fresh Render
+      # or Atlas service can't reference each other's URLs at blueprint time.
+      - key: CORS_ORIGIN
+        sync: false
