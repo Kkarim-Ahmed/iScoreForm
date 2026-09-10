@@ -164,6 +164,16 @@ export const batchSetPrizeDrawEntryBlock = (drawId, entryIds, isBlocked) => {
   });
 };
 
+/**
+ * Bulk-add names from pasted text (one name per line).
+ * @param {string} id - Prize Draw ID
+ * @param {string} names - Raw pasted text with names separated by newlines
+ * @returns {Promise<Object>} { addedCount, skippedCount, blankCount }
+ */
+export const bulkPasteNames = (id, names) => {
+  return axiosClient.post(`/prize-draws/${id}/entries/bulk-paste`, { names });
+};
+
 
 
 
