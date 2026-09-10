@@ -109,7 +109,7 @@ export function validatePrizeDraw(
   }
 
   const winners = Number(winnerCount);
-  if (!Number.isInteger(winners) || winners < 1 || winners > 50) {
+  if (!Number.isInteger(winners) || winners < 1) {
     errors.winnerCount = t('validation.winnerCountRange');
   }
 

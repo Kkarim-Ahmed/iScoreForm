@@ -48,10 +48,9 @@ export const createPrizeDrawSchema = Joi.object({
     'any.required': 'Please select an end date',
   }),
   status: Joi.string().valid('draft', 'active', 'closed').default('active'),
-  winnerCount: Joi.number().integer().min(1).max(50).default(1).messages({
+  winnerCount: Joi.number().integer().min(1).default(1).messages({
     'number.base': 'Please enter the number of winners as a number',
     'number.min': 'A draw must have at least one winner',
-    'number.max': 'A draw cannot have more than 50 winners',
   }),
 });
 
@@ -81,9 +80,8 @@ export const updatePrizeDrawSchema = Joi.object({
     'date.format': 'Please enter a valid end date',
   }),
   status: Joi.string().valid('draft', 'active', 'closed'),
-  winnerCount: Joi.number().integer().min(1).max(50).messages({
+  winnerCount: Joi.number().integer().min(1).messages({
     'number.min': 'A draw must have at least one winner',
-    'number.max': 'A draw cannot have more than 50 winners',
   }),
 })
   .min(1)
