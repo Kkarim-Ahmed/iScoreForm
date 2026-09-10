@@ -10,7 +10,7 @@ import requireAuth from '../../middlewares/requireAuth.js';
 import validateRequest from '../../middlewares/validateRequest.js';
 import { uploadExcel, uploadResponseFiles } from '../../middlewares/upload.js';
 import * as controller from './prize-draw-entry.controller.js';
-import { createEntrySchema, createManualEntrySchema } from './prize-draw-entry.validation.js';
+import { createEntrySchema, createManualEntrySchema, bulkPasteSchema } from './prize-draw-entry.validation.js';
 
 const router = Router({ mergeParams: true });
 
@@ -32,6 +32,14 @@ router.post(
   requireAuth,
   validateRequest(createManualEntrySchema),
   asyncHandler(controller.createManual),
+);
+
+// Bulk paste names (one name per line)
+router.post(
+  '/bulk-paste',
+  requireAuth,
+  validateRequest(bulkPasteSchema),
+  asyncHandler(controller.bulkPaste),
 );
 
 // Bulk participant upload from Excel spreadsheet (.xlsx / .xls)

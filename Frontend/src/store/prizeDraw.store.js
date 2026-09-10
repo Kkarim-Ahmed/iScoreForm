@@ -98,6 +98,18 @@ export const usePrizeDrawStore = create((set) => ({
     }
   },
 
+  bulkPasteNames: async (id, names) => {
+    set({ isLoading: true, error: null });
+    try {
+      const data = await api.bulkPasteNames(id, names);
+      set({ isLoading: false });
+      return data;
+    } catch (error) {
+      set({ error: error.message, isLoading: false });
+      throw error;
+    }
+  },
+
   deleteEntry: async (drawId, entryId) => {
     set({ isLoading: true, error: null });
     try {

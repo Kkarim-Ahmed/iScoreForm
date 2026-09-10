@@ -34,6 +34,12 @@ export default function PrizeDrawEntrantsPage() {
   const [manualError, setManualError] = useState(null);
   const nameInputRef = useRef(null);
 
+  // Bulk paste state
+  const [bulkText, setBulkText] = useState('');
+  const [bulkLoading, setBulkLoading] = useState(false);
+  const [bulkSuccess, setBulkSuccess] = useState(null);
+  const [bulkError, setBulkError] = useState(null);
+
   // Excel import state
   const [excelLoading, setExcelLoading] = useState(false);
   const [excelSuccess, setExcelSuccess] = useState(null);
@@ -57,6 +63,7 @@ export default function PrizeDrawEntrantsPage() {
     toggleEntryBlock,
     uploadExcelEntries,
     downloadTemplate,
+    bulkPasteNames,
   } = usePrizeDrawStore();
 
   const [togglingEntryId, setTogglingEntryId] = useState(null);
@@ -120,6 +127,45 @@ export default function PrizeDrawEntrantsPage() {
       setManualLoading(false);
     }
   };
+
+  const handleBulkPaste = async (event) => {
+    event.preventDefault();
+    const trimmed = bulkText.trim();
+    if (!trimmed) {
+      setBulkError(t('prizeDashboard.bulkPasteEmpty'));
+      return;
+    }
+
+    setBulkError(null);
+    setBulkSuccess(null);
+    setBulkLoading(true);
+
+    try {
+      const result = await bulkPasteNames(id, trimmed);
+      const added = result?.addedCount || 0;
+      const skipped = result?.skippedCount || 0;
+
+      if (skipped > 0) {
+        setBulkSuccess(t('prizeDashboard.bulkPastePartial', { count: added, skipped }));
+      } else {
+        setBulkSuccess(t('prizeDashboard.bulkPasteSuccess', { count: added }));
+      }
+
+      setBulkText('');
+
+      // Refresh entries list
+      await listEntries(id, { page, limit: PAGE_SIZE, search: appliedSearch || undefined });
+    } catch (err) {
+      setBulkError(err.message);
+    } finally {
+      setBulkLoading(false);
+    }
+  };
+
+  // Count non-empty lines for the live preview counter
+  const bulkLineCount = bulkText
+    ? bulkText.split(/\r?\n|\r/).filter((line) => line.trim()).length
+    : 0;
 
   const handleDeleteEntry = async () => {
     if (!confirmDeleteEntry) return;
@@ -338,6 +384,68 @@ export default function PrizeDrawEntrantsPage() {
               />
             </div>
           )}
+        </form>
+      </section>
+
+      {/* Bulk Paste Names Section */}
+      <section className="manual-add bulk-paste">
+        <header className="manual-add__header">
+          <h3 className="manual-add__title">📋 {t('prizeDashboard.bulkPasteTitle')}</h3>
+          <p className="manual-add__hint">{t('prizeDashboard.bulkPasteHint')}</p>
+        </header>
+
+        {bulkError && (
+          <div className="form-alert" role="alert" style={{ marginBlockStart: 'var(--space-2)' }}>
+            {bulkError}
+          </div>
+        )}
+
+        {bulkSuccess && (
+          <div className="manual-add__alert--success" role="status" style={{ marginBlockStart: 'var(--space-2)' }}>
+            <span>{bulkSuccess}</span>
+            <Button variant="ghost" className="btn--sm" onClick={() => setBulkSuccess(null)}>
+              ✕
+            </Button>
+          </div>
+        )}
+
+        <form onSubmit={handleBulkPaste} noValidate style={{ marginBlockStart: 'var(--space-3)' }}>
+          <div className="bulk-paste__textarea-wrapper">
+            <textarea
+              className="bulk-paste__textarea"
+              placeholder={t('prizeDashboard.bulkPastePlaceholder')}
+              value={bulkText}
+              onChange={(event) => {
+                setBulkText(event.target.value);
+                if (bulkError) setBulkError(null);
+              }}
+              dir="auto"
+              rows={6}
+            />
+            {bulkLineCount > 0 && (
+              <span className="bulk-paste__count">
+                {bulkLineCount} {bulkLineCount === 1 ? 'name' : 'names'}
+              </span>
+            )}
+          </div>
+          <div className="bulk-paste__actions">
+            <Button type="submit" disabled={bulkLoading || !bulkText.trim()}>
+              {bulkLoading ? t('prizeDashboard.bulkPasteAdding') : t('prizeDashboard.bulkPasteSubmit')}
+            </Button>
+            {bulkText.trim() && (
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => {
+                  setBulkText('');
+                  setBulkError(null);
+                  setBulkSuccess(null);
+                }}
+              >
+                ✕
+              </Button>
+            )}
+          </div>
         </form>
       </section>
 

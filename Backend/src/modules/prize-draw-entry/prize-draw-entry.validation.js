@@ -71,3 +71,12 @@ export const createManualEntrySchema = Joi.object({
   }),
 });
 
+/** Schema for bulk-pasting names into a prize draw. */
+export const bulkPasteSchema = Joi.object({
+  names: Joi.string().trim().min(1).max(50000).required().messages({
+    'string.empty': 'Please paste at least one name',
+    'any.required': 'Please paste at least one name',
+    'string.max': 'The pasted text is too long. Try splitting it into smaller batches.',
+  }),
+});
+

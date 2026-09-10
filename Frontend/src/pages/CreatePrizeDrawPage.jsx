@@ -275,7 +275,6 @@ export default function CreatePrizeDrawPage() {
             hint={t('prizeDraw.winnerCountHint')}
             type="number"
             min="1"
-            max="50"
             value={values.winnerCount}
             error={errors.winnerCount}
             onChange={setField('winnerCount')}
