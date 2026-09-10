@@ -98,5 +98,13 @@ export async function batchBlock(req, res) {
   sendSuccess(res, result, 'Participants updated');
 }
 
+/**
+ * POST /api/prize-draws/:id/entries/bulk-paste
+ * Bulk-add names from pasted text (one name per line).
+ */
+export async function bulkPaste(req, res) {
+  const result = await entryService.bulkPasteEntries(req.params.id, req.body.names);
+  sendSuccess(res, result, `Successfully added ${result.addedCount} participant(s)`, 201);
+}
 
 

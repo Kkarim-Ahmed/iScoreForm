@@ -517,5 +517,73 @@ export async function batchSetBlockStatus(prizeDrawId, entryIds, isBlocked) {
   return { updatedCount: result.modifiedCount || 0 };
 }
 
+/**
+ * Bulk-adds entries from pasted text (one name per line).
+ *
+ * @param {string} prizeDrawId
+ * @param {string} rawText - The pasted text, with names separated by newlines.
+ * @returns {Promise<{ addedCount: number, skippedCount: number, blankCount: number }>}
+ * @throws {ApiError} If draw not found or closed.
+ */
+export async function bulkPasteEntries(prizeDrawId, rawText) {
+  const draw = await prizeDrawRepo.findById(prizeDrawId);
+  if (!draw) {
+    throw ApiError.notFound('Prize draw not found');
+  }
+  if (draw.status === 'closed') {
+    throw ApiError.badRequest('Cannot add entries to a closed prize draw');
+  }
+  if (draw.deletedAt) {
+    throw ApiError.badRequest('This prize draw has been deleted.');
+  }
+
+  // Split by newlines (handle \r\n, \n, \r) and trim each line
+  const lines = rawText.split(/\r?\n|\r/).map((line) => line.trim());
+
+  const entriesToInsert = [];
+  let blankCount = 0;
+  const seenNames = new Set();
+  let skippedCount = 0;
+
+  for (const line of lines) {
+    if (!line) {
+      blankCount++;
+      continue;
+    }
+
+    const name = line.substring(0, 120);
+
+    // Skip exact-duplicate names within this paste batch
+    const normalizedName = name.toLowerCase();
+    if (seenNames.has(normalizedName)) {
+      skippedCount++;
+      continue;
+    }
+    seenNames.add(normalizedName);
+
+    entriesToInsert.push({
+      prizeDrawId,
+      name,
+      employeeId: `__manual_${new Types.ObjectId()}`,
+      email: '',
+      phone: '',
+      consent: true,
+      isManual: true,
+      questionnaireResponseId: null,
+    });
+  }
+
+  if (entriesToInsert.length === 0) {
+    throw ApiError.badRequest('No valid names found in the pasted text.');
+  }
+
+  const created = await entryRepo.insertMany(entriesToInsert);
+
+  return {
+    addedCount: created.length,
+    skippedCount,
+    blankCount,
+  };
+}
 
 

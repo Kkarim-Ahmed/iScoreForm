@@ -324,6 +324,15 @@ export const strings = {
       viewAnswers: 'View questionnaire answers',
       error: 'Dashboard error',
 
+      bulkPasteTitle: 'Paste Names',
+      bulkPasteHint: 'Paste a list of names (one per line) to add them all at once.',
+      bulkPastePlaceholder: 'Ahmed Ali\nSara Mohamed\nOmar Hassan\n...',
+      bulkPasteSubmit: 'Add All Names',
+      bulkPasteAdding: 'Adding names...',
+      bulkPasteSuccess: 'Successfully added {count} participant(s).',
+      bulkPastePartial: 'Added {count} participant(s) ({skipped} duplicate(s) skipped).',
+      bulkPasteEmpty: 'Please paste at least one name.',
+
       excelImportTitle: 'Import from Excel (.xlsx)',
       excelImportHint: 'Upload an Excel spreadsheet with participant names to add them in bulk.',
       excelUploadBtn: 'Choose Excel file (.xlsx, .xls)',
@@ -737,6 +746,15 @@ export const strings = {
       notAnswered: 'لم تتم الإجابة',
       viewAnswers: 'عرض إجابات الاستبيان',
       error: 'خطأ في لوحة المعلومات',
+
+      bulkPasteTitle: 'لصق الأسماء',
+      bulkPasteHint: 'الصق قائمة أسماء (اسم في كل سطر) لإضافتهم جميعاً دفعة واحدة.',
+      bulkPastePlaceholder: 'أحمد علي\nسارة محمد\nعمر حسن\n...',
+      bulkPasteSubmit: 'إضافة جميع الأسماء',
+      bulkPasteAdding: 'جارٍ إضافة الأسماء...',
+      bulkPasteSuccess: 'تم إضافة {count} مشارك بنجاح.',
+      bulkPastePartial: 'تم إضافة {count} مشارك (تم تخطي {skipped} مكرر).',
+      bulkPasteEmpty: 'يرجى لصق اسم واحد على الأقل.',
 
       excelImportTitle: 'استيراد الأسماء من ملف إكسيل (.xlsx)',
       excelImportHint: 'ارفع ملف إكسيل يحتوي على أسماء المشاركين لإضافتهم إلى العجلة دفعة واحدة.',

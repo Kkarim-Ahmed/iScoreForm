@@ -746,6 +746,66 @@
   font-size: var(--font-size-xs);
 }
 
+.bulk-paste {
+  margin-block-start: var(--space-4);
+}
+
+.bulk-paste__textarea-wrapper {
+  position: relative;
+}
+
+.bulk-paste__textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: var(--space-3);
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  line-height: 1.7;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border, #d1d5db);
+  border-radius: var(--radius-sm);
+  resize: vertical;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bulk-paste__textarea:focus {
+  outline: none;
+  border-color: #503996;
+  box-shadow: 0 0 0 3px rgba(80, 57, 150, 0.12);
+}
+
+.bulk-paste__textarea::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.6;
+}
+
+.bulk-paste__count {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  font-size: var(--font-size-xs);
+  color: #fff;
+  background: #503996;
+  padding: 2px 10px;
+  border-radius: 999px;
+  pointer-events: none;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+[dir='rtl'] .bulk-paste__count {
+  right: auto;
+  left: 12px;
+}
+
+.bulk-paste__actions {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin-block-start: var(--space-3);
+}
+
 .excel-import {
   margin-block-start: var(--space-4);
 }
