@@ -89,7 +89,6 @@ const prizeDrawSchema = new mongoose.Schema(
       type: Number,
       default: 1,
       min: [1, 'A draw must have at least one winner'],
-      max: [50, 'A draw cannot have more than 50 winners'],
     },
     winners: {
       type: [winnerSchema],
