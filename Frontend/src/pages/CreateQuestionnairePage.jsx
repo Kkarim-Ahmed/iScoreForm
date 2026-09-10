@@ -13,6 +13,8 @@ import { useQuestionnaireStore } from '../store/questionnaire.store';
 import { questionKeyOf } from '../shared/branching';
 import { pruneBranching } from '../utils/branching';
 
+const SERVER_URL = import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.replace(/\/api$/, '') : 'http://localhost:3000';
+
 // `key` is the question's identity everywhere: it goes to the server, comes
 // back unchanged, and is what stored answers are matched on. The editor reuses
 // it as its own `id` so there is only ever one identity to keep track of.
@@ -579,7 +581,7 @@ export default function CreateQuestionnairePage() {
                 <div
                   className="background-preview-card__image"
                   style={{
-                    backgroundImage: `url(${backgroundPreview.startsWith('blob:') || backgroundPreview.startsWith('http') ? backgroundPreview : `http://localhost:3000${backgroundPreview}`})`,
+                    backgroundImage: `url(${backgroundPreview.startsWith('blob:') || backgroundPreview.startsWith('http') ? backgroundPreview : `${SERVER_URL}${backgroundPreview}`})`,
                   }}
                 />
               </div>
