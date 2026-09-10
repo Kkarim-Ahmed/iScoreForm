@@ -10,6 +10,8 @@ import { MAX_UPLOAD_BYTES, isAcceptedUpload } from '../utils/uploads';
 import InvalidLinkPage from './InvalidLinkPage';
 import { computeVisibility, questionKeyOf } from '../shared/branching';
 
+const SERVER_URL = import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.replace(/\/api$/, '') : 'http://localhost:3000';
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function RespondQuestionnairePage({ id }) {
@@ -300,7 +302,7 @@ export default function RespondQuestionnairePage({ id }) {
 
   const customBgStyle = form.backgroundImage
     ? {
-        backgroundImage: `url(${form.backgroundImage.startsWith('blob:') || form.backgroundImage.startsWith('http') ? form.backgroundImage : `http://localhost:3000${form.backgroundImage}`})`,
+        backgroundImage: `url(${form.backgroundImage.startsWith('blob:') || form.backgroundImage.startsWith('http') ? form.backgroundImage : `${SERVER_URL}${form.backgroundImage}`})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center top',
         backgroundAttachment: 'fixed',
@@ -315,7 +317,7 @@ export default function RespondQuestionnairePage({ id }) {
         {form.imageBanner && (
           <div style={{ marginBottom: '2rem' }}>
             <img 
-              src={`http://localhost:3000${form.imageBanner}`} 
+              src={`${SERVER_URL}${form.imageBanner}`} 
               alt="Form Banner" 
               style={{ width: '100%', maxHeight: '300px', objectFit: 'cover', borderRadius: '8px' }} 
             />
